@@ -1,0 +1,105 @@
+// App.js
+import React, { Suspense } from 'react';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, Sphere, MeshDistortMaterial, Stars } from '@react-three/drei';
+import './App.css';
+
+function Hero3D() {
+  return (
+    <Canvas className="absolute inset-0 z-0">
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[5, 5, 5]} />
+      <Suspense fallback={null}>
+        <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade />
+        <Sphere args={[2, 64, 64]} scale={1.5}>
+          <MeshDistortMaterial color="#8b5cf6" attach="material" distort={0.4} speed={2} />
+        </Sphere>
+      </Suspense>
+      <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.4} />
+    </Canvas>
+  );
+}
+
+function App() {
+  return (
+    <div className="font-sans bg-gradient-to-b from-purple-900 via-blue-900 to-black text-white min-h-screen relative overflow-hidden">
+      {/* Hero Section */}
+      <section className="relative flex flex-col items-center justify-center h-screen text-center px-4">
+        <Hero3D />
+        <h1 className="text-5xl md:text-6xl font-bold z-10 mb-4">AI-Powered Hospital Automation</h1>
+        <p className="text-xl md:text-2xl z-10 mb-8 max-w-2xl">
+          Streamline hospital policies, compliance, and insurance workflows with intelligent AI automation.
+        </p>
+        <a href="#waitlist" className="z-10 px-8 py-4 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full text-lg font-semibold hover:scale-105 transition transform">
+          Join Waitlist
+        </a>
+      </section>
+
+      {/* About Section */}
+      <section className="py-20 px-4 bg-black/80 relative z-10">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6">About Noir Zyra</h2>
+          <p className="text-lg md:text-xl">
+            Founded in the UK and operated by Kamran Memon, Noir Zyra leverages AI to simplify hospital administrative tasks. Legal and financial operations are expertly handled by Awais Ahmed Memon, ensuring a solid and reliable foundation.
+          </p>
+        </div>
+      </section>
+
+      {/* Product Section */}
+      <section className="py-20 px-4 bg-gradient-to-b from-black via-purple-900 to-black relative z-10">
+        <div className="max-w-5xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6">Our Solution</h2>
+          <p className="text-lg md:text-xl mb-10">
+            Transform hospital operations with AI-driven automation. Key features include:
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-black/70 p-6 rounded-xl shadow-lg hover:scale-105 transition transform">
+              <h3 className="text-2xl font-semibold mb-2">Policy Automation</h3>
+              <p>Automate hospital policy management efficiently and accurately.</p>
+            </div>
+            <div className="bg-black/70 p-6 rounded-xl shadow-lg hover:scale-105 transition transform">
+              <h3 className="text-2xl font-semibold mb-2">Compliance Oversight</h3>
+              <p>Ensure regulatory compliance without manual intervention.</p>
+            </div>
+            <div className="bg-black/70 p-6 rounded-xl shadow-lg hover:scale-105 transition transform">
+              <h3 className="text-2xl font-semibold mb-2">Insurance Automation</h3>
+              <p>Simplify insurance workflows and approvals with AI support.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Market Section */}
+      <section className="py-20 px-4 bg-black/80 relative z-10">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-6">Market Opportunity</h2>
+          <p className="text-lg md:text-xl mb-6">
+            Noir Zyra engages 25+ major hospitals in the UK and EU, collectively serving over 100,000 staff and patients daily. Our AI solution addresses a multi-million-pound opportunity in hospital administrative automation.
+          </p>
+        </div>
+      </section>
+
+      {/* CTA / Waitlist Section */}
+      <section id="waitlist" className="py-20 px-4 bg-gradient-to-b from-purple-900 via-blue-900 to-black text-center relative z-10">
+        <h2 className="text-4xl font-bold mb-6">Join the Waitlist</h2>
+        <p className="text-lg md:text-xl mb-8">
+          Be among the first hospitals to experience AI-powered administrative automation.
+        </p>
+        <form className="flex flex-col md:flex-row justify-center gap-4 max-w-2xl mx-auto">
+          <input type="email" placeholder="Your email" className="px-6 py-4 rounded-full text-black flex-1 focus:outline-none" />
+          <button type="submit" className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full font-semibold hover:scale-105 transition transform">
+            Join Now
+          </button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-10 bg-black/90 text-center text-sm text-gray-400 relative z-10">
+        &copy; 2025 Noir Zyra Ltd. All rights reserved. | <a href="mailto:contact@noirzyra.com" className="underline">Contact Us</a>
+      </footer>
+    </div>
+  );
+}
+npm install @react-three/fiber @react-three/drei three
+
+export default App;
